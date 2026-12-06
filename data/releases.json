@@ -5,10 +5,10 @@
     "published": "2026-12-03T01:39:45Z",
     "url": "https://github.com/Synergy-Tweaks/SynergyOS/releases/tag/1.8",
     "notes": "# SynergyOS v0.8\r\n## ✨ Changes\r\n```diff\r\n+ 26H1 Experimental Support\r\n- Removed Xbox being disabled by default\r\n+ Defender can now be disabled properly\r\n- Removed old network settings\r\n+ New Network Settings\r\n+ ISO Injection fully fixed (finally)\r\n+ Revamped Post Install folder with new links and resources\r\n```\r\n## ⚠️ Notes\r\n- When using ISO injection on first boot the theme is going to be messed up, a simple restart fixes the theming\r\n\r\n# SynToolkit v1.8\r\n**Highlights:** This release adds round of UI polish and fixes.\r\n\r\n👉 **Changelogs:** https://github.com/Synergy-Tweaks/SynToolkit/releases\r\n**Download:** `SynToolkit-Setup-1.8.0.exe` through the SynergyOS Setup when prompted in Ame Wizard",
-    "filename": "SynergyOS.v0.8.apbx",
-    "size": 21387490,
-    "sha": "62d560ed66b476450385a02c649cf27f371141462700eeefd9285d36d85cf7b0",
-    "download": "https://github.com/Synergy-Tweaks/SynergyOS/releases/latest/download/SynergyOS.v0.8.apbx"
+    "filename": "SynergyOS.apbx",
+    "size": 21386354,
+    "sha": "6b9fef04577310fbee14832c1be38c32c8c2c307e1e26ca0a84938502e29f37f",
+    "download": "https://github.com/Synergy-Tweaks/SynergyOS/releases/latest/download/SynergyOS.apbx"
   },
   "SynToolkit": {
     "tag": "1.8",
