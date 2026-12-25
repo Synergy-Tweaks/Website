@@ -1,24 +1,24 @@
 {
   "SynergyOS": {
-    "tag": "1.8",
-    "name": "SynergyOS v0.8",
-    "published": "2026-12-03T01:39:45Z",
-    "url": "https://github.com/Synergy-Tweaks/SynergyOS/releases/tag/1.8",
-    "notes": "# SynergyOS v0.8\r\n## ✨ Changes\r\n```diff\r\n+ 26H1 Experimental Support\r\n- Removed Xbox being disabled by default\r\n+ Defender can now be disabled properly\r\n- Removed old network settings\r\n+ New Network Settings\r\n+ ISO Injection fully fixed (finally)\r\n+ Revamped Post Install folder with new links and resources\r\n```\r\n## ⚠️ Notes\r\n- When using ISO injection on first boot the theme is going to be messed up, a simple restart fixes the theming\r\n\r\n# SynToolkit v1.8\r\n**Highlights:** This release adds round of UI polish and fixes.\r\n\r\n👉 **Changelogs:** https://github.com/Synergy-Tweaks/SynToolkit/releases\r\n**Download:** `SynToolkit-Setup-1.8.0.exe` through the SynergyOS Setup when prompted in Ame Wizard",
-    "filename": "SynergyOS.apbx",
-    "size": 21386354,
-    "sha": "6b9fef04577310fbee14832c1be38c32c8c2c307e1e26ca0a84938502e29f37f",
-    "download": "https://github.com/Synergy-Tweaks/SynergyOS/releases/latest/download/SynergyOS.apbx"
+    "tag": "1.9",
+    "name": "SynergyOS v0.9",
+    "published": "2026-12-25T14:07:29Z",
+    "url": "https://github.com/Synergy-Tweaks/SynergyOS/releases/tag/1.9",
+    "notes": "## ✨ Changes\r\n```diff\r\n+ Added a Network Fix that rebuilds the network stack after the playbook\r\n+ Fixed netfix.bat parameters, and your network settings are now kept during apply\r\n+ Added the second classic context menu CLSID for KB5132061\r\n+ Removed Defender platform is now cleaned up at the next boot\r\n+ Fixed the printing toggle for per-user print workflow services\r\n+ Repaired the disk write cache flag left behind by 1.7\r\n+ Fixed the mitigation toggle when no audit mask exists\r\n+ Fixed VBS and Bluetooth default script labels\r\n+ Risky status messages now only show when their option is ticked\r\n+ SmartScreen and SafeSearch now keep their default settings\r\n+ New User Account Profiles \r\n+ User Account Profiles applied properly on sign in\r\n+ Restored MMCSS Optimized Values\r\n- Removed the widgets policy\r\n- Removed duplicate mitigation values\r\n- Removed MMCSS Script\r\n```\r\n## 🛠️ Behind the Scenes (misc.)\r\n```diff\r\n+ New animated readme with dark and light scenes\r\n+ Added an A/B benchmark tool for tweaks\r\n+ Faster CI with playbook content checks and a guard against known-bad tweaks\r\n+ Updated CI/release workflows and dependency automation\r\n```",
+    "filename": "SynergyOS.v0.9.apbx",
+    "size": 21738146,
+    "sha": "571c41b1cea03213a43d6f5eca95522470e18e07d1d5d7e070d7d9394d11d199",
+    "download": "https://github.com/Synergy-Tweaks/SynergyOS/releases/latest/download/SynergyOS.v0.9.apbx"
   },
   "SynToolkit": {
-    "tag": "1.8",
-    "name": "SynToolkit 1.8",
-    "published": "2026-12-03T01:37:07Z",
-    "url": "https://github.com/Synergy-Tweaks/SynToolkit/releases/tag/1.8",
-    "notes": "# Happy Winter ❄️🌲\r\nThis release focuses on cleanup and maintenance tools: a rebuilt Uninstaller with a removal queue, a stronger Drives Cleaner, updated Kwanteks power plans, clearer NVIDIA tweak status, and a round of stability fixes across the app.\r\n\r\n## New\r\n- **Uninstaller Queue:** Multi-select Win32 and Store apps, confirm risky removals, then uninstall them one by one with live progress, cancel-after-current, and a summary of what succeeded or failed.\r\n- **Drives Cleaner:** A rebuilt cleaner finds leftover folders and browser caches more carefully, skips recent or tiny folders, and leaves .NET single-file unpack folders alone.\r\n- **Kwanteks Power Plans:** The single Kwanteks plan is replaced by Desktop, Desktop OLED, Laptop, and Laptop OLED variants, with matching names and active-plan detection.\r\n\r\n## Improved\r\n- **Uninstaller Layout and Icons:** Cards use a consistent two-to-four column layout with vertical scrolling, single-line names with tooltips, clearer source badges, and crisp app icons with a clean fallback glyph.\r\n- **NVIDIA Tweak Status:** Applied NVIDIA performance tweaks now show an Active status so you can see what is already in place.\r\n- **Power Plan Editing:** Rename plans and edit descriptions more reliably, and the settings dialog grows when the window is maximized.\r\n- **Account Label:** Local accounts now show as SynergyOS User under your name in the navigation pane.\r\n- **MMCSS description:** SystemResponsiveness wording now matches the real decimal presets — 20 default, 10 optimized, 100 disabled.\r\n\r\n\r\n## Fixed\r\n- **Detection and Registry Edge Cases:** DMA remapping, NTFS optimization, dark titlebars, restore-point type, settings context menu wiring, and non-ASCII interactive-user installs all behave more correctly.\r\n- **Installer Package Safety:** Store package names are validated and checksums are required before install continues.\r\n\r\n\r\n## Notes\r\nPlease report anything unexpected through the bug report tile or the issues page.\r\n\r\nDownload: `SynToolkit-Setup-1.8.0.exe` through the SynergyOS Setup when prompted in Ame Wizard",
-    "filename": "SynToolkit-Setup-1.8.0-Stable.exe",
-    "size": 127451227,
-    "sha": "37712730b8656a2ec764c5591643a637230a3209ad09d0041d305f569de22de3",
-    "download": "https://github.com/Synergy-Tweaks/SynToolkit/releases/latest/download/SynToolkit-Setup-1.8.0-Stable.exe"
+    "tag": "1.9",
+    "name": "SynToolkit v1.9 ❄️⛄",
+    "published": "2026-12-25T14:05:07Z",
+    "url": "https://github.com/Synergy-Tweaks/SynToolkit/releases/tag/1.9",
+    "notes": "**Highlights:** Undo for tweaks with a full history, translations in 13 languages, and a cleaner layout.\r\n\r\n## ✨ Changes\r\n```diff\r\n+ Sidebar is now categorized into sections making it more User Friendly\r\n+ Added undo for tweak changes, including tweaks that change Windows services\r\n+ Added a tweak history\r\n+ Added a Start menu All apps list tweak\r\n+ Added an opt-in winter theme\r\n+ Added a view of devices with missing drivers\r\n+ Added mVolt+ to the installer catalog\r\n+ Grouped the menu and added PC status to Home\r\n+ Unified page layouts and switched all UI text to Prompt\r\n+ Translated the app's pages into 13 languages and finished the Thai interface\r\n+ Faster Power Plans and verified restore points\r\n+ Added support for the second classic context menu CLSID\r\n+ Fixed the NVIDIA Tweaks info card layout in windowed mode\r\n+ Fixed the printing toggle for per-user printing services\r\n+ Fixed language load order and broken translations\r\n+ Added MSI Afterburner to Installer catalog\r\n+ Added Zentimings to Installer Catalog\r\n+ Added TestMem5 to Installer Catalog \r\n+ Updated YamlDotNet to 18.1.2 (security fix)\r\n- Removed game launchers from the installer catalog\r\n```\r\n## ❄️Seasonal Specials\r\n```diff\r\n+ Limited time Snowflake Fall effect \r\n```\r\n## 🛠️ Behind the Scenes (misc.)\r\n```diff\r\n+ Redesigned, animated README translated into every app language\r\n+ Faster CI that now opens every page of the app\r\n+ Pinned GitHub Actions and added Dependabot\r\n+ Code cleanup, better error logging and nullable annotations\r\n```\r\n**Download:** `SynToolkit-Setup-1.9.0.exe` through the SynergyOS Setup when prompted in Ame Wizard",
+    "filename": "SynToolkit-Setup-1.9.0-Stable.exe",
+    "size": 127702908,
+    "sha": "321f0b3fb5440e92c534a552de47f3b25b3a8c61f3b8f1c06fc59a1ae021007d",
+    "download": "https://github.com/Synergy-Tweaks/SynToolkit/releases/latest/download/SynToolkit-Setup-1.9.0-Stable.exe"
   }
 }
