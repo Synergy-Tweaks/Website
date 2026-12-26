@@ -1,24 +1,24 @@
 {
   "SynergyOS": {
-    "tag": "1.9",
-    "name": "SynergyOS v0.9",
-    "published": "2026-12-25T14:07:29Z",
-    "url": "https://github.com/Synergy-Tweaks/SynergyOS/releases/tag/1.9",
-    "notes": "## ✨ Changes\r\n```diff\r\n+ Added a Network Fix that rebuilds the network stack after the playbook\r\n+ Fixed netfix.bat parameters, and your network settings are now kept during apply\r\n+ Added the second classic context menu CLSID for KB5132061\r\n+ Removed Defender platform is now cleaned up at the next boot\r\n+ Fixed the printing toggle for per-user print workflow services\r\n+ Repaired the disk write cache flag left behind by 1.7\r\n+ Fixed the mitigation toggle when no audit mask exists\r\n+ Fixed VBS and Bluetooth default script labels\r\n+ Risky status messages now only show when their option is ticked\r\n+ SmartScreen and SafeSearch now keep their default settings\r\n+ New User Account Profiles \r\n+ User Account Profiles applied properly on sign in\r\n+ Restored MMCSS Optimized Values\r\n- Removed the widgets policy\r\n- Removed duplicate mitigation values\r\n- Removed MMCSS Script\r\n```\r\n## 🛠️ Behind the Scenes (misc.)\r\n```diff\r\n+ New animated readme with dark and light scenes\r\n+ Added an A/B benchmark tool for tweaks\r\n+ Faster CI with playbook content checks and a guard against known-bad tweaks\r\n+ Updated CI/release workflows and dependency automation\r\n```",
-    "filename": "SynergyOS.v0.9.apbx",
-    "size": 21738146,
-    "sha": "571c41b1cea03213a43d6f5eca95522470e18e07d1d5d7e070d7d9394d11d199",
-    "download": "https://github.com/Synergy-Tweaks/SynergyOS/releases/latest/download/SynergyOS.v0.9.apbx"
+    "tag": "1.9.1",
+    "name": "SynergyOS v0.9.1",
+    "published": "2026-12-26T14:14:38Z",
+    "url": "https://github.com/Synergy-Tweaks/SynergyOS/releases/tag/1.9.1",
+    "notes": "## 🛠️ Bug fixes\n```diff\n+ Fixed the missing taskbar language icon (1.7, 1.8 and 1.9)\n+ Fixed the memory compression step, which could fail without doing anything\n+ Fixed the version number in the playbook source\n```\nTo update, apply this playbook over your current version and restart your PC. The language icon only shows when two or more keyboard layouts are installed.\n\n**SHA-256** `b62a0a7d2eb2218281742af0d4d321246933d96b2becb44374abb62f19f484c3`\n\n> The file was replaced on 26 December 2026. The first upload was packaged with the wrong settings and AME showed it as \"Malicious\". If you see that warning, download the file again.\n",
+    "filename": "SynergyOS.v0.9.1.apbx",
+    "size": 21681778,
+    "sha": "b62a0a7d2eb2218281742af0d4d321246933d96b2becb44374abb62f19f484c3",
+    "download": "https://github.com/Synergy-Tweaks/SynergyOS/releases/latest/download/SynergyOS.v0.9.1.apbx"
   },
   "SynToolkit": {
-    "tag": "1.9",
-    "name": "SynToolkit v1.9 ❄️⛄",
-    "published": "2026-12-25T14:05:07Z",
-    "url": "https://github.com/Synergy-Tweaks/SynToolkit/releases/tag/1.9",
-    "notes": "**Highlights:** Undo for tweaks with a full history, translations in 13 languages, and a cleaner layout.\r\n\r\n## ✨ Changes\r\n```diff\r\n+ Sidebar is now categorized into sections making it more User Friendly\r\n+ Added undo for tweak changes, including tweaks that change Windows services\r\n+ Added a tweak history\r\n+ Added a Start menu All apps list tweak\r\n+ Added an opt-in winter theme\r\n+ Added a view of devices with missing drivers\r\n+ Added mVolt+ to the installer catalog\r\n+ Grouped the menu and added PC status to Home\r\n+ Unified page layouts and switched all UI text to Prompt\r\n+ Translated the app's pages into 13 languages and finished the Thai interface\r\n+ Faster Power Plans and verified restore points\r\n+ Added support for the second classic context menu CLSID\r\n+ Fixed the NVIDIA Tweaks info card layout in windowed mode\r\n+ Fixed the printing toggle for per-user printing services\r\n+ Fixed language load order and broken translations\r\n+ Added MSI Afterburner to Installer catalog\r\n+ Added Zentimings to Installer Catalog\r\n+ Added TestMem5 to Installer Catalog \r\n+ Updated YamlDotNet to 18.1.2 (security fix)\r\n- Removed game launchers from the installer catalog\r\n```\r\n## ❄️Seasonal Specials\r\n```diff\r\n+ Limited time Snowflake Fall effect \r\n```\r\n## 🛠️ Behind the Scenes (misc.)\r\n```diff\r\n+ Redesigned, animated README translated into every app language\r\n+ Faster CI that now opens every page of the app\r\n+ Pinned GitHub Actions and added Dependabot\r\n+ Code cleanup, better error logging and nullable annotations\r\n```\r\n**Download:** `SynToolkit-Setup-1.9.0.exe` through the SynergyOS Setup when prompted in Ame Wizard",
-    "filename": "SynToolkit-Setup-1.9.0-Stable.exe",
-    "size": 127702908,
-    "sha": "321f0b3fb5440e92c534a552de47f3b25b3a8c61f3b8f1c06fc59a1ae021007d",
-    "download": "https://github.com/Synergy-Tweaks/SynToolkit/releases/latest/download/SynToolkit-Setup-1.9.0-Stable.exe"
+    "tag": "1.9.1",
+    "name": "SynToolkit v1.9.1",
+    "published": "2026-12-26T15:36:43Z",
+    "url": "https://github.com/Synergy-Tweaks/SynToolkit/releases/tag/1.9.1",
+    "notes": "## 🛠️ Bug fixes\n```diff\n+ Fixed SynergyOS updates getting stuck at about 10% while a hidden SynToolkit setup popup waited for a click\n```\nIf your SynergyOS update is stuck now, press Alt+Tab, find the SynToolkit Setup window and click OK or Yes.\n\n**SHA-256** `06e114ffa95aeaea9505bb8b3d081d7dc5d379e48882db1705a4fd8466a6b01c`\n",
+    "filename": "SynToolkit-Setup-1.9.1-Stable.exe",
+    "size": 127700494,
+    "sha": "06e114ffa95aeaea9505bb8b3d081d7dc5d379e48882db1705a4fd8466a6b01c",
+    "download": "https://github.com/Synergy-Tweaks/SynToolkit/releases/latest/download/SynToolkit-Setup-1.9.1-Stable.exe"
   }
 }
