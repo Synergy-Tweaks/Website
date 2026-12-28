@@ -17,9 +17,8 @@
 <meta name="twitter:description" content="WinUI 3 companion app for SynergyOS. GPL-3.0.">
 <meta name="twitter:image" content="https://TODO-SET-DOMAIN/images/og.jpg">
 <link rel="icon" href="images/logo-sm.webp" type="image/webp">
-<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 <script src="js/config.js"></script>
 </head>
 <body>
@@ -57,54 +56,79 @@
 
 <main id="main">
   <header class="page-hero wrap">
-    <div class="badge badge-accent" style="margin-bottom:14px">App · WinUI 3 · GPL-3.0</div>
     <h1>SynToolkit</h1>
     <p>A Windows 10 and Windows 11 utility with a live hardware dashboard (CPU, RAM, GPU, uptime), a real-time graph, and a collapsible sidebar for tweaks and tools.</p>
+    <a class="btn btn-primary" href="#download">Download</a><a class="btn btn-secondary" href="https://github.com/Synergy-Tweaks/SynToolkit" data-link="syntoolkit" target="_blank" rel="noopener noreferrer">View source</a>
   </header>
 
-  <section class="section wrap reveal" aria-labelledby="feat-title">
+  <div class="wrap">
+    <button type="button" class="window page-shot lightbox-trigger" data-lightbox-src="images/screenshots/syntoolkit-1.9.webp" data-lightbox-caption="SynToolkit 1.9" aria-label="Enlarge SynToolkit screenshot">
+      <img src="images/screenshots/syntoolkit-1.9.webp" alt="SynToolkit home page with a grouped sidebar, link tiles and PC status" width="1800" height="1202" decoding="async">
+    </button>
+  </div>
+
+  <section class="section wrap" aria-labelledby="feat-title">
     <div class="section-head">
-      <div class="eyebrow">Features</div>
       <h2 class="section-title" id="feat-title">What it includes</h2>
+      <p class="section-lede">Also a game library, an audio mixer, an uninstaller and live hardware specs. The animations use sample data.</p>
     </div>
-    <div class="grid-3 feature-grid">
-      <article class="card"><h3>Hardware dashboard</h3><p>Live CPU, RAM, GPU, and uptime readouts.</p></article>
-      <article class="card"><h3>Real-time graph</h3><p>Activity graph for quick system glance.</p></article>
-      <article class="card"><h3>Collapsible sidebar</h3><p>Navigation that stays out of the way when you need space.</p></article>
-      <article class="card"><h3>Tweaks tab</h3><p>Shows what SynergyOS applies, with per-tweak toggles.</p></article>
-      <article class="card"><h3>Games &amp; audio</h3><p>Games tab with Discord Rich Presence; audio mixer with remembered per-app volumes.</p></article>
-      <article class="card"><h3>Drivers &amp; cleanup</h3><p>GPU driver downloads, power plans, and an uninstaller tab.</p></article>
+    <div class="showcase halves">
+      <article class="show">
+        <img src="images/features/tweaks.svg" alt="Turning tweaks on and off" width="440" height="280" loading="lazy" decoding="async">
+        <h3>Tweaks</h3>
+        <p>Adjust performance, network, privacy and interface settings. Each one explains what it does.</p>
+      </article>
+      <article class="show">
+        <img src="images/features/history.svg" alt="Undoing a tweak from the history" width="440" height="280" loading="lazy" decoding="async">
+        <h3>Tweak history</h3>
+        <p>See what you changed and when, then undo one change or restore the original value.</p>
+      </article>
+      <article class="show">
+        <img src="images/features/installer.svg" alt="Searching for an app and installing it" width="440" height="280" loading="lazy" decoding="async">
+        <h3>Installer</h3>
+        <p>Install apps one by one or as a queue, from the WinGet catalog.</p>
+      </article>
+      <article class="show">
+        <img src="images/features/power-plans.svg" alt="Switching the active power plan" width="440" height="280" loading="lazy" decoding="async">
+        <h3>Power plans</h3>
+        <p>Import, edit, compare and activate Windows power plans.</p>
+      </article>
+      <article class="show">
+        <img src="images/features/gpu.svg" alt="Downloading a driver and unchecking parts of it" width="440" height="280" loading="lazy" decoding="async">
+        <h3>Graphics drivers</h3>
+        <p>Download NVIDIA and AMD drivers, trim the package before installing, or remove leftovers.</p>
+      </article>
+      <article class="show">
+        <img src="images/features/display.svg" alt="Dragging a monitor and changing the refresh rate" width="440" height="280" loading="lazy" decoding="async">
+        <h3>Display</h3>
+        <p>Arrange monitors and set scale, resolution, refresh rate, orientation and HDR.</p>
+      </article>
+      <article class="show">
+        <img src="images/features/attention.svg" alt="Checking drivers and finding a missing one" width="440" height="280" loading="lazy" decoding="async">
+        <h3>Needs attention</h3>
+        <p>Checks drivers, disk space, restore points and app updates, and fixes many of them for you.</p>
+      </article>
+      <article class="show">
+        <img src="images/features/cleaner.svg" alt="Scanning a drive and cleaning the selected files" width="440" height="280" loading="lazy" decoding="async">
+        <h3>Drives cleaner</h3>
+        <p>Finds temporary files, caches and leftovers, and maps what is using space.</p>
+      </article>
     </div>
   </section>
 
-  <section class="section wrap reveal" aria-labelledby="shots-title">
+  <section class="section wrap split" aria-labelledby="req-title">
     <div class="section-head">
-      <div class="eyebrow">Screenshots</div>
-      <h2 class="section-title" id="shots-title">Look</h2>
-    </div>
-    <div class="shots single">
-      <button type="button" class="shot lightbox-trigger" data-lightbox-src="images/screenshots/syntoolkit-1.7.webp" data-lightbox-caption="SynToolkit 1.7" aria-label="Enlarge SynToolkit 1.7 screenshot">
-        <img src="images/screenshots/syntoolkit-1.7.webp" alt="SynToolkit 1.7 dashboard with live hardware graph and sidebar" width="1600" height="869" loading="lazy" decoding="async">
-        <span class="shot-label">SynToolkit 1.7 · click to enlarge</span>
-      </button>
-    </div>
-  </section>
-
-  <section class="section wrap reveal" aria-labelledby="req-title">
-    <div class="section-head">
-      <div class="eyebrow">Requirements</div>
       <h2 class="section-title" id="req-title">What you need</h2>
     </div>
-    <ul class="card" style="padding:20px 24px;list-style:disc;padding-left:2rem;color:var(--text-dim)">
+    <ul class="bullets">
       <li>Windows 10 or Windows 11</li>
       <li>WinUI 3 runtime (bundled with the installer when provided)</li>
       <li>Requires SynergyOS — designed for it and only works with it</li>
     </ul>
   </section>
 
-  <section class="section wrap reveal" id="download" aria-labelledby="dl-title">
+  <section class="section wrap split" id="download" aria-labelledby="dl-title">
     <div class="section-head">
-      <div class="eyebrow">Download</div>
       <h2 class="section-title" id="dl-title">Get SynToolkit</h2>
     </div>
     <article class="download-card">
@@ -121,22 +145,20 @@
         <li><span>License</span><span>GPL-3.0</span></li>
       </ul>
       <a class="btn btn-primary btn-block" href="https://github.com/Synergy-Tweaks/SynToolkit/releases/latest" data-repo="SynToolkit" data-ext=".exe">Download SynToolkit</a>
-      <p style="margin-top:14px;font-size:14px;color:var(--text-dim)">
-        <a href="https://github.com/Synergy-Tweaks/SynToolkit" data-link="syntoolkit" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">Source on GitHub</a>
-        ·
-        <a href="https://github.com/Synergy-Tweaks/SynToolkit/releases" data-link="syntoolkit-releases" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">Previous releases</a>
+      <p class="fine">
+        <a href="https://github.com/Synergy-Tweaks/SynToolkit" data-link="syntoolkit" target="_blank" rel="noopener noreferrer" class="link">Source on GitHub</a>
+        <a href="https://github.com/Synergy-Tweaks/SynToolkit/releases" data-link="syntoolkit-releases" target="_blank" rel="noopener noreferrer" class="link">Previous releases</a>
       </p>
     </article>
   </section>
 
-  <section class="section wrap reveal" aria-labelledby="license-title">
+  <section class="section wrap split" aria-labelledby="license-title">
     <div class="section-head">
-      <div class="eyebrow">License</div>
       <h2 class="section-title" id="license-title">GPL-3.0</h2>
     </div>
-    <div class="card prose" style="max-width:none">
+    <div class="card prose">
       <p>SynToolkit is free software under the GNU General Public License v3.0. You can run, study, share, and modify it under that license. See the repository for the full text and copyright notices.</p>
-      <p>Credits for third-party libraries used by the app live on the <a href="credits.html">Credits</a> page (fill in as needed).</p>
+      <p>Credits for third-party libraries used by the app live on the <a href="credits.html">Credits</a> page.</p>
     </div>
   </section>
 </main>
@@ -168,6 +190,6 @@
     <div class="footer-bottom"><span>© 2026 Synergy Tweaks</span><span>Not affiliated with Microsoft.</span></div>
   </div>
 </footer>
-<script src="js/main.js?v=17" defer></script>
+<script src="js/main.js?v=18" defer></script>
 </body>
 </html>

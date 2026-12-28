@@ -61,7 +61,7 @@ The architectural style is **static multi-page + progressive client hydration**.
 
 1. The browser requests an HTML file from the static host. Navigation, page body, meta tags, and every release/download element's fallback text are already in that file.
 2. `js/config.js` runs (blocking, in `<head>`) and assigns `window.SITE` — org URLs, Discord, socials, per-repo `ext`/`asset`/`fallback`, team data, compatibility string.
-3. `js/main.js` runs (`defer`, end of body) and, in order: rewrites `[data-link]` `href`s from `SITE`, toggles the sticky-header class on scroll, closes the mobile `<details>` menu on navigation, installs `IntersectionObserver` reveals on `.reveal` elements, wires `[data-copy-hash]` buttons, resolves downloads, and hydrates release/changelog/known-issue regions.
+3. `js/main.js` runs (`defer`, end of body) and, in order: rewrites `[data-link]` `href`s from `SITE`, toggles the sticky-header class on scroll, closes the mobile `<details>` menu on navigation, wires the before/after slider (`[data-wipe]`) and the wallpaper picker (`[data-walls]`), wires `[data-copy-hash]` buttons, resolves downloads, and hydrates release/changelog/known-issue regions.
 4. If the page contains `[data-release]` or `a[data-repo]`, `loadReleaseData()` runs. It applies values to `[data-release][data-field]` nodes by a `switch` on `data-field` (`version`, `filename`, `size`, `downloads`, `sha`), then rewrites every `a[data-repo]` `href`.
 
 ### Release metadata fallback chain
@@ -105,8 +105,8 @@ The "never `releases/download/TAG/...`" rule is enforced in `tools/check.mjs`, s
 | Cache helpers (`readCache`/`writeCache`, `readChangelogCache`/`writeChangelogCache`) | `js/main.js` | TTL-guarded `localStorage` wrappers; all failures are swallowed so private-mode or quota errors degrade to network-only. |
 | `renderReleaseBody()` | `js/main.js` | Minimal, escape-first markdown renderer for GitHub release notes. |
 | `fillFromJson(selector, url, render)` | `js/main.js` | Generic "fetch a JSON file and render into one root" helper, used for known issues. |
-| Design tokens | `styles.css` `:root` | Colors (`--bg`, `--text`, `--accent`, `--warn`, `--danger`), radii, shadows, font stacks (`Nunito` display, `Manrope` body), layout (`--max: 1120px`, `--nav-h: 72px`). |
-| `.reveal` / `.is-visible` | HTML + `js/main.js` + `styles.css` | Scroll-reveal animation, auto-disabled when `prefers-reduced-motion: reduce` matches. |
+| Design tokens | `styles.css` `:root` | Colors (`--bg`, `--text`, `--accent`, `--warn`, `--danger`), radii, shadows, font stack (`Manrope`), layout (`--max: 1160px`, `--nav-h: 68px`). |
+| `[data-wipe]` / `[data-walls]` | HTML + `js/main.js` + `styles.css` | Home-page stock vs SynergyOS slider (a native range input driving `--pos`) and the wallpaper picker, which loads `images/wallpapers/<name>.webp` on demand. |
 | `tools/check.mjs` | `tools/` | Zero-dependency site linter — the closest thing the project has to a test suite. |
 
 ## Checks as the architecture's guardrail
@@ -130,7 +130,7 @@ data/releases.json     generated release snapshot (CI-owned, do not hand-edit)
 data/known-issues.json curated known-issues payload
 data/changelog.json    curated offline changelog reference
 images/                logos, OG card, banners, `icons/`, `profiles/`
-fonts/                 self-hosted Nunito, Manrope, Anton (woff2)
+fonts/                 self-hosted Manrope, Anton (woff2)
 tools/check.mjs        static site linter, run by CI
 tools/fetch-releases.mjs  regenerates data/releases.json
 .github/workflows/     check.yml, releases.yml

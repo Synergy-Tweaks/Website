@@ -118,7 +118,7 @@ Knowing the gaps is the point of the manual checklist below:
 - Cross-page anchors (`page.html#id`) — only same-page `#id` anchors.
 - Real HTML validity; the tag balance walk is not a parser.
 - Anything at runtime: hydration, download redirects, fallbacks, clipboard,
-  scroll reveal, mobile menu.
+  before/after slider, wallpaper picker, mobile menu.
 - Any download asset actually existing in a GitHub release.
 
 ## CI integration

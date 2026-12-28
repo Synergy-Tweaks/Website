@@ -17,9 +17,8 @@
 <meta name="twitter:description" content="AME Wizard playbook for a cleaner Windows install.">
 <meta name="twitter:image" content="https://TODO-SET-DOMAIN/images/og.jpg">
 <link rel="icon" href="images/logo-sm.webp" type="image/webp">
-<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 <script src="js/config.js"></script>
 </head>
 <body>
@@ -58,14 +57,13 @@
 
 <main id="main">
   <header class="page-hero wrap">
-    <div class="badge badge-accent" style="margin-bottom:14px">Playbook · .apbx</div>
     <h1>SynergyOS</h1>
     <p>An AME Wizard playbook that debloats Windows, reduces telemetry, and applies optional performance and privacy options on a clean install.</p>
+    <a class="btn btn-primary" href="#download">Download</a><a class="btn btn-secondary" href="#install">Install guide</a>
   </header>
 
-  <section class="section wrap reveal" aria-labelledby="what-title">
+  <section class="section wrap split" aria-labelledby="what-title">
     <div class="section-head">
-      <div class="eyebrow">Overview</div>
       <h2 class="section-title" id="what-title">What it is</h2>
     </div>
     <div class="grid-2">
@@ -80,15 +78,14 @@
     </div>
   </section>
 
-  <section class="section wrap reveal" id="requirements" aria-labelledby="req-title">
+  <section class="section wrap split" id="requirements" aria-labelledby="req-title">
     <div class="section-head">
-      <div class="eyebrow">Compatibility</div>
       <h2 class="section-title" id="req-title">Requirements</h2>
     </div>
     <div class="callout warn">
       <strong>Supported bases (from the SynergyOS README):</strong> Windows 10 <code>22H2</code> and Windows 11 <code>22H2</code>–<code>26H2</code>, including LTSC. Windows 11 <code>26H2</code> is experimental; <code>25H2</code> is the safer current base.
     </div>
-    <ul class="card" style="padding:20px 24px;list-style:disc;padding-left:2rem;color:var(--text-dim)">
+    <ul class="bullets">
       <li>Clean stock Windows install (no other tweaks or custom OS layered underneath)</li>
       <li>All Windows updates applied before the playbook</li>
       <li>AME Wizard (Ameliorated)</li>
@@ -96,10 +93,9 @@
     </ul>
   </section>
 
-  <section class="section wrap reveal" id="install" aria-labelledby="install-title">
+  <section class="section wrap split" id="install" aria-labelledby="install-title">
     <div class="section-head">
-      <div class="eyebrow">Install</div>
-      <h2 class="section-title" id="install-title">Guide</h2>
+      <h2 class="section-title" id="install-title">Install guide</h2>
       <p class="section-lede">Follow these steps before you download. Skipping them is the usual source of broken installs.</p>
     </div>
     <div class="callout danger">
@@ -151,9 +147,8 @@
     </ol>
   </section>
 
-  <section class="section wrap reveal" id="download" aria-labelledby="dl-title">
+  <section class="section wrap split" id="download" aria-labelledby="dl-title">
     <div class="section-head">
-      <div class="eyebrow">Download</div>
       <h2 class="section-title" id="dl-title">SynergyOS playbook</h2>
       <p class="section-lede">Only download from this site or the official GitHub release. We are not responsible for repackaged copies.</p>
     </div>
@@ -170,41 +165,37 @@
         <li><span>Downloads</span><span data-release="SynergyOS" data-field="downloads">—</span></li>
         <li><span>Compatibility</span><span>Win 10 22H2 · Win 11 22H2–26H2 · LTSC</span></li>
         <li><span>License</span><span>See repository</span></li>
-        <li><span>SHA-256</span><span>see below</span></li>
       </ul>
       <div class="hash-row">
+        <strong>SHA-256</strong>
         <span id="os-sha" data-release="SynergyOS" data-field="sha">Loading from GitHub…</span>
         <button type="button" data-copy-hash="#os-sha">Copy</button>
       </div>
-      <p class="todo-note" style="margin-top:0;margin-bottom:16px">Version, size, and SHA-256 fill from the latest GitHub release. If the digest is missing on GitHub, confirm it manually.</p>
+      <p class="dim fine">Version, size and SHA-256 come from the latest GitHub release.</p>
       <a class="btn btn-primary btn-block" href="https://github.com/Synergy-Tweaks/SynergyOS/releases/latest" data-repo="SynergyOS" data-ext=".apbx">Download SynergyOS</a>
-      <p style="margin-top:14px;font-size:14px;color:var(--text-dim)">
-        <a href="https://github.com/Synergy-Tweaks/SynergyOS/releases" data-link="synergyos-releases" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">Previous releases</a>
-        ·
-        <a href="https://download.ameliorated.io/AME%20Beta.zip" data-link="ame" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">AME Wizard</a>
-        ·
-        <a href="https://www.microsoft.com/software-download/windows11" data-link="windows11" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;text-underline-offset:3px">Windows 11 ISO</a>
+      <p class="fine">
+        <a href="https://github.com/Synergy-Tweaks/SynergyOS/releases" data-link="synergyos-releases" target="_blank" rel="noopener noreferrer" class="link">Previous releases</a>
+        <a href="https://download.ameliorated.io/AME%20Beta.zip" data-link="ame" target="_blank" rel="noopener noreferrer" class="link">AME Wizard</a>
+        <a href="https://www.microsoft.com/software-download/windows11" data-link="windows11" target="_blank" rel="noopener noreferrer" class="link">Windows 11 ISO</a>
       </p>
     </article>
   </section>
 
-  <section class="section wrap reveal" id="risks" aria-labelledby="risk-title">
+  <section class="section wrap split" id="risks" aria-labelledby="risk-title">
     <div class="section-head">
-      <div class="eyebrow">Disclosure</div>
       <h2 class="section-title" id="risk-title">Risks and tradeoffs</h2>
     </div>
     <div class="callout danger">
       <strong>Some options reduce Windows security.</strong> Disabling exploit mitigations, UAC, VBS/HVCI, or Credential Guard makes the machine easier to compromise and can break anti-cheats or enterprise features. Those checkboxes are off by default. Tick them only if you accept that tradeoff.
     </div>
     <div class="callout warn">
-      <strong>Defender and other removals:</strong> Older playbook versions offered Defender removal and it caused bugs; that checkbox was removed in 1.7. If you removed Defender on an earlier version, reinstall Windows before applying 1.7. Any choice that strips security software increases risk — that is intentional and on you.
+      <strong>Defender:</strong> Setup has a Disable Defender checkbox. It is off by default, and turning it on is permanent and leaves the PC without antivirus unless you install another one. Any choice that strips security software increases risk.
     </div>
-    <p style="color:var(--text-dim)">Windows Update is paused until 2038 by the playbook. You can resume updates in Settings, then reopen AME Wizard and choose “Run Again”.</p>
+    <p class="dim">Windows Update is paused until 2038 by the playbook. You can resume updates in Settings, then reopen AME Wizard and choose “Run Again”.</p>
   </section>
 
-  <section class="section wrap reveal" id="faq" aria-labelledby="faq-title">
+  <section class="section wrap split" id="faq" aria-labelledby="faq-title">
     <div class="section-head">
-      <div class="eyebrow">FAQ</div>
       <h2 class="section-title" id="faq-title">Common questions</h2>
     </div>
     <div class="faq">
@@ -222,7 +213,7 @@
       </details>
       <details class="faq-item">
         <summary>What about Microsoft Defender?</summary>
-        <p>You can keep Defender. The Defender removal checkbox was removed in 1.7 because it caused bugs. Removing antivirus always increases risk.</p>
+        <p>Defender stays on by default. Setup has a checkbox to disable it, which is permanent. Removing antivirus always increases risk.</p>
       </details>
       <details class="faq-item">
         <summary>Can I apply this over another custom OS?</summary>
@@ -243,9 +234,8 @@
     </div>
   </section>
 
-  <section class="section wrap reveal" id="changelog" aria-labelledby="cl-title">
+  <section class="section wrap split" id="changelog" aria-labelledby="cl-title">
     <div class="section-head">
-      <div class="eyebrow">History</div>
       <h2 class="section-title" id="cl-title">Changelog</h2>
       <p class="section-lede">Latest release notes from GitHub. Older releases are on the repository releases page.</p>
     </div>
@@ -260,15 +250,13 @@
     </div>
   </section>
 
-  <section class="section wrap reveal" id="issues" aria-labelledby="issues-title">
+  <section class="section wrap split" id="issues" aria-labelledby="issues-title">
     <div class="section-head">
-      <div class="eyebrow">Bugs</div>
       <h2 class="section-title" id="issues-title">Known issues</h2>
-      <p class="section-lede">Edit <code>data/known-issues.json</code> to update this list.</p>
     </div>
     <div data-known-issues>
       <div class="callout warn"><strong>1.7</strong> — We test each release ourselves and with testers, but bugs still slip through. Report issues in Discord or on GitHub.</div>
-      <p style="color:var(--text-dim)">No known issues listed for the current release.</p>
+      <p class="dim">No known issues listed for the current release.</p>
     </div>
   </section>
 </main>
@@ -305,6 +293,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=17" defer></script>
+<script src="js/main.js?v=18" defer></script>
 </body>
 </html>

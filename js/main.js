@@ -36,23 +36,34 @@
     });
   });
 
-  /* Scroll reveal */
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-visible');
-            obs.unobserve(e.target);
-          }
-        });
-      },
-      { threshold: 0.12 }
-    );
-    document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
-  } else {
-    document.querySelectorAll('.reveal').forEach((el) => el.classList.add('is-visible'));
-  }
+  /* Before/after comparison */
+  document.querySelectorAll('[data-wipe]').forEach((wipe) => {
+    const range = wipe.querySelector('.wipe-range');
+    range.addEventListener('input', () => {
+      wipe.classList.add('is-touched');
+      wipe.style.setProperty('--pos', range.value + '%');
+    });
+  });
+
+  /* Wallpaper picker: load on demand, then fade the new one over the old */
+  document.querySelectorAll('[data-walls]').forEach((root) => {
+    let wanted = '';
+    root.addEventListener('change', async (e) => {
+      const name = (wanted = e.target.value);
+      const next = root.querySelector('.walls-img').cloneNode();
+      next.removeAttribute('loading');
+      next.src = `images/wallpapers/${name}.webp`;
+      try {
+        await next.decode();
+      } catch {
+        return;
+      }
+      if (name !== wanted) return;
+      const old = root.querySelectorAll('.walls-img');
+      old[old.length - 1].after(next);
+      setTimeout(() => old.forEach((img) => img.remove()), 650);
+    });
+  });
 
   /* Copy SHA */
   document.querySelectorAll('[data-copy-hash]').forEach((btn) => {
@@ -446,10 +457,10 @@
   fillFromJson('[data-known-issues]', 'data/known-issues.json', (root, data) => {
     const items = Array.isArray(data.items) ? data.items : [];
     const list = items.length
-      ? `<ul class="compare-list" style="list-style:disc;padding-left:1.2rem">
-        ${items.map((i) => `<li style="display:list-item;border:0;padding:4px 0">${escapeHtml(i)}</li>`).join('')}
+      ? `<ul class="bullets">
+        ${items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}
       </ul>`
-      : '<p style="color:var(--text-dim)">No known issues listed for the current release.</p>';
+      : '<p class="dim">No known issues listed for the current release.</p>';
     root.innerHTML = `
       <div class="callout warn"><strong>${escapeHtml(data.version)}</strong> — ${escapeHtml(data.notice)}</div>
       ${list}`;

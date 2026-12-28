@@ -152,8 +152,8 @@ pick up edits. Current values:
 
 | Asset | Reference | Version |
 | --- | --- | --- |
-| `styles.css` | `styles.css?v=22` | `22` |
-| `js/main.js` | `js/main.js?v=17` | `17` |
+| `styles.css` | `styles.css?v=24` | `24` |
+| `js/main.js` | `js/main.js?v=18` | `18` |
 | `js/config.js` | `js/config.js` (no query) | — |
 
 Rules:

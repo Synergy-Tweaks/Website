@@ -40,7 +40,7 @@ that ships.
 
 | File | Content it owns |
 | --- | --- |
-| `index.html` | Home: hero, stats (GitHub stars), fact cards, comparison table, download CTA, community section (`#community`) |
+| `index.html` | Home: hero with stock vs SynergyOS slider, feature animations, SynToolkit, setup steps, wallpaper picker, team and community links (`#community`) |
 | `synergyos.html` | Playbook: requirements, install steps (`#install`), download card (version/filename/size/downloads/SHA), risks, FAQ (`#faq`), changelog (`#changelog`), known issues (`#issues`) |
 | `syntoolkit.html` | Companion app: feature set and its own download card |
 | `docs.html` | Static documentation index — a grid of cards, not a generated site |
@@ -64,33 +64,31 @@ file**. `tools/check.mjs` fails on any `#anchor` with no matching `id`.
 One stylesheet, deliberately ordered so that later rules win without
 `!important`:
 
-1. Banner comment and `:root` design tokens (lines 3–40): colours (`--bg`,
-   `--text`, `--text-dim`, `--accent`, `--warn`, `--danger`), spacing scale
-   (`--space-1` … `--space-9`), radii, shadows, font stacks (`--font-display`
-   Nunito, `--font-body` Manrope) and layout constants (`--max: 1120px`,
-   `--nav-h: 72px`).
+1. Banner comment and `:root` design tokens (top of the file): colours (`--bg`,
+   `--text`, `--text-dim`, `--accent`, `--warn`, `--danger`), radii, shadow,
+   font stacks (`--font` Manrope, `--font-mono`) and layout constants
+   (`--max: 1160px`, `--nav-h: 68px`, `--gutter`).
 2. `@font-face` blocks for the self-hosted woff2 files in `fonts/`.
 3. Base element styles (reset, `body`, headings, links, `:focus-visible`).
 4. Component sections, each introduced by a banner comment:
    `/* ---------- Nav ---------- */`, Buttons, Badge / chip, Sections, Hero,
-   Stats, Cards / grids, Compare, Screenshot slots, Download card, Stepper, FAQ,
-   Callout, Team, Notice strip, CTA band, Footer, Prose pages.
-5. Motion (`/* ---------- Motion ---------- */`, reveal transitions) and the
-   responsive overrides from line ~991 onward.
+   Before / after, Readout, Feature animations, Wallpapers, People + links,
+   CTA, Cards, Download, Install steps, FAQ, Callout, Inner page header, Prose,
+   Footer, Lightbox.
+5. Responsive overrides and the reduced-motion block at the end.
 
 When adding styles:
 
 - Put the rules inside the matching component section. If the thing is genuinely
   new, add a new `/* ---------- Name ---------- */` banner in page order rather
   than appending loose rules at the bottom.
-- Use the tokens (`var(--space-4)`, `var(--radius)`, `var(--text-dim)`) instead
+- Use the tokens (`var(--gutter)`, `var(--radius)`, `var(--text-dim)`) instead
   of new literals. The design is dark with a single accent; new colours should
   come from the token block, not from inline hex values.
 - Put new media-query overrides at the end of the file (after the existing
-  responsive blocks) so equal-specificity rules still win. The `900px` block
-  after the prose section is the one early exception.
+  responsive blocks) so equal-specificity rules still win.
 - Use kebab-case class names and `is-*` for state added by JS (`.is-scrolled`,
-  `.is-visible`, `.is-ready`).
+  `.is-touched`, `.is-ready`).
 - Fonts stay self-hosted. `tools/check.mjs` fails if `fonts.googleapis.com`
   appears anywhere in a page.
 
@@ -118,7 +116,7 @@ URL.
 of `<body>`:
 
 ```html
-<script src="js/main.js?v=17" defer></script>
+<script src="js/main.js?v=18" defer></script>
 ```
 
 It reads `window.SITE || {}`, so a page that fails to load `config.js` degrades to
@@ -127,8 +125,8 @@ the hard-coded `href`s in the markup instead of throwing. In order, it:
 1. rewrites `href`s for `[data-link]` elements from `SITE`,
 2. toggles `is-scrolled` on `.site-header` past 8px of scroll,
 3. closes the mobile `<details class="nav-menu">` when a menu link is clicked,
-4. reveals `.reveal` elements with `IntersectionObserver` (disabled under
-   `prefers-reduced-motion: reduce`),
+4. drives the before/after slider (`[data-wipe]`) and the wallpaper picker
+   (`[data-walls]`),
 5. wires `[data-copy-hash]` buttons (clipboard with a `textarea` fallback),
 6. seeds `a[data-repo]` download links and intercepts their clicks to resolve the
    newest asset,
@@ -153,8 +151,7 @@ script can stay identical across seven pages.
 | `data-known-issues` | `js/main.js:446` | Root replaced from `data/known-issues.json` (`version`, `notice`, `items[]`). Not an API call. |
 | `data-github-stars="Repo"` | `js/main.js:459` | Writes `stargazers_count` into the element, or leaves the `—` placeholder. |
 
-Two class-only hooks matter as well: `.reveal` (scroll animation target) and
-`.hero-downloads` (download counter wrapper; `main.js` adds `.is-ready` only
+One class-only hook matters as well: `.hero-downloads` (download counter wrapper; `main.js` adds `.is-ready` only
 after a real count is written, and the CSS hides it until then).
 
 Adding a third repository means editing three places, because the repo list is
@@ -172,18 +169,18 @@ order: escape first, then format.
 `styles.css` and `js/main.js` are referenced with a hand-maintained query string:
 
 ```html
-<link rel="stylesheet" href="styles.css?v=22">
-<script src="js/main.js?v=17" defer></script>
+<link rel="stylesheet" href="styles.css?v=24">
+<script src="js/main.js?v=18" defer></script>
 ```
 
 Both files carry **the same number on all seven pages** and the two numbers move
-independently — the stylesheet is at `v=22`, the script at `v=17`. After editing
+independently — the stylesheet is at `v=24`, the script at `v=18`. After editing
 either file, increment its number in every page:
 
 ```powershell
 # stylesheet change
 (Get-ChildItem *.html) | ForEach-Object {
-  (Get-Content $_ -Raw) -replace 'styles\.css\?v=22', 'styles.css?v=23' |
+  (Get-Content $_ -Raw) -replace 'styles\.css\?v=24', 'styles.css?v=25' |
     Set-Content $_ -NoNewline
 }
 ```
@@ -291,9 +288,9 @@ or a page nobody can navigate to (not caught).
 1. **Create the file** at the repository root. Copy a small existing page such as
    `docs.html` as the skeleton so the head, nav, footer and script tags come with
    it. Every page must have:
-   - `<link rel="stylesheet" href="styles.css?v=22">`
+   - `<link rel="stylesheet" href="styles.css?v=24">`
    - `<script src="js/config.js"></script>` in `<head>`
-   - `<script src="js/main.js?v=17" defer></script>` before `</body>`
+   - `<script src="js/main.js?v=18" defer></script>` before `</body>`
    - `name="description"`, `og:title`, `theme-color`, `rel="canonical"`
    - `<a class="skip-link" href="#main">`, `<main id="main">`, exactly one `<h1>`
 2. **Add the nav link twice** in every page — once in `.nav-links` (desktop) and

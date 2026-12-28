@@ -24,7 +24,7 @@ dependencies. Drop the folder on any static host and it runs.
 ```
 styles.css            design tokens + components
 js/config.js          org links, Discord, socials, download fallbacks
-js/main.js            release data, downloads, copy-SHA, reveals
+js/main.js            release data, downloads, copy-SHA, before/after slider
 data/releases.json    generated release snapshot (do not edit by hand)
 data/known-issues.json
 data/changelog.json   offline fallbacks
@@ -33,7 +33,7 @@ images/
   icons/              feature icons
   profiles/           team avatars
   screenshots/        stock vs SynergyOS, SynToolkit
-fonts/                Nunito + Manrope, self-hosted
+fonts/                Manrope, self-hosted
 tools/check.mjs       page check
 tools/fetch-releases.mjs  regenerates data/releases.json
 .github/workflows/    release refresh + page check
@@ -116,7 +116,7 @@ their repositories.
 ## Requirements
 
 - A modern browser with JavaScript enabled for the dynamic parts (release data,
-  scroll reveals, copy-SHA). The site still reads without JavaScript.
+  before/after slider, wallpaper picker, copy-SHA). The site still reads without JavaScript.
 - Python 3 only if you use `python -m http.server`; any static file server works.
 - Node.js 20 (the version CI uses) only for `tools/check.mjs` and
   `tools/fetch-releases.mjs`.
@@ -134,8 +134,7 @@ component styles.
 - writes `href`s onto elements carrying `data-link` (the hard-coded HTML `href`s
   are the no-JavaScript fallback),
 - toggles the scrolled header state and closes the mobile menu on navigate,
-- reveals `.reveal` elements with `IntersectionObserver`, skipping the animation
-  when the visitor prefers reduced motion,
+- drives the before/after slider (`[data-wipe]`) and wallpaper picker (`[data-walls]`)
 - copies a release SHA from the target element,
 - hydrates `[data-release][data-field]` slots and `a[data-repo]` download links.
 

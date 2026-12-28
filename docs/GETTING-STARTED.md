@@ -45,7 +45,7 @@ Every page is standalone HTML in the repository root and shares the same header,
 
 | Page | URL | What is on it |
 | --- | --- | --- |
-| `index.html` | <http://localhost:8080/> | Home — hero, verifiable facts (`#stats`), what SynergyOS changes (`#features`), comparison (`#compare`), SynToolkit teaser (`#syntoolkit`), source (`#opensource`), community (`#community`), team (`#team`) |
+| `index.html` | <http://localhost:8080/> | Home — hero with the stock vs SynergyOS slider (`#compare`), what SynergyOS changes (`#features`), SynToolkit (`#syntoolkit`), setup steps, wallpaper picker, team (`#team`), source and community links (`#opensource`, `#community`) |
 | `synergyos.html` | `/synergyos.html` | Playbook page — requirements (`#requirements`), install guide (`#install`), download (`#download`), risks (`#risks`), FAQ (`#faq`), changelog (`#changelog`), known issues (`#issues`) |
 | `syntoolkit.html` | `/syntoolkit.html` | WinUI 3 companion app — feature list, screenshot, download (`#download`), GPL-3.0 note |
 | `docs.html` | `/docs.html` | The site's documentation index — links out to the SynergyOS install guide, FAQ, GitHub READMEs and AME Wizard docs. **This is not the `docs/` folder** |
@@ -117,7 +117,7 @@ The production host and domain are not recorded in the repository; `js/config.js
 python -m http.server 8000
 ```
 
-**Stylesheet or script edits do not show up.** `styles.css` and `js/main.js` are cache-busted by a hand-maintained `?v=` query string (`styles.css?v=21`, `js/main.js?v=16` — identical on all seven pages). Bump the number in **all seven** HTML files after editing either one. `js/config.js` is deliberately unversioned. Nothing computes these numbers, and `tools/check.mjs` does not validate them.
+**Stylesheet or script edits do not show up.** `styles.css` and `js/main.js` are cache-busted by a hand-maintained `?v=` query string (`styles.css?v=24`, `js/main.js?v=18` — identical on all seven pages). Bump the number in **all seven** HTML files after editing either one. `js/config.js` is deliberately unversioned. Nothing computes these numbers, and `tools/check.mjs` does not validate them.
 
 **`node tools/check.mjs` reports every page and asset as missing.** You are not in the repository root. The script resolves paths relative to the current working directory.
 
