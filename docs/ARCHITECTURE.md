@@ -145,7 +145,7 @@ Fonts are self-hosted and preloaded specifically to avoid third-party font reque
 
 ## Deployment shape
 
-Deployment is a file copy: upload the repository root to any static host (GitHub Pages, Cloudflare Pages, or a plain web server). There is no server, database, or runtime process. Two things are still placeholders rather than facts:
+Deployment is a file copy: upload the repository root to any static host (GitHub Pages, Cloudflare Pages, or a plain web server). There is no server, database, or runtime process. Production is GitHub Pages, deployed from `main` at `https://synergy-tweaks.github.io/Website/`; no custom domain is configured.
 
-- `js/config.js` has `origin: ''` with a TODO, and the HTML head, `robots.txt`, and `sitemap.xml` contain `TODO-SET-DOMAIN` values for canonical, Open Graph, Twitter card, and sitemap URLs.
-- The actual production host and domain for this site are not defined in the repository. <!-- VERIFY: production hosting provider and canonical origin for the Synergy Tweaks site -->
+- The HTML head, `robots.txt`, and `sitemap.xml` hold absolute URLs under that address for canonical, Open Graph, Twitter card, and sitemap entries. They are edited by hand.
+- `origin` in `js/config.js` is still `''`. No code reads it.

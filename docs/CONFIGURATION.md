@@ -4,7 +4,7 @@
 This is a static site: plain HTML, CSS and two JavaScript files, with no build
 step and no runtime dependencies. All site configuration therefore lives in a
 single browser JavaScript file, `js/config.js`, plus two conventions that must be
-kept in sync by hand — the `TODO-SET-DOMAIN` placeholders and the `?v=`
+kept in sync by hand — the absolute site URLs and the `?v=`
 cache-busting query strings. CI uses exactly one environment variable,
 `GITHUB_TOKEN`.
 
@@ -43,7 +43,7 @@ server configuration. Anything that changes per deployment is either edited in
 | `twitter` | `https://x.com/synergyos48` | `[data-link="twitter"]` (no anchor currently uses it) |
 | `ameWizard` | `https://download.ameliorated.io/AME%20Beta.zip` | `[data-link="ame"]` anchors |
 | `windows11` | `https://www.microsoft.com/software-download/windows11` | `[data-link="windows11"]` anchors |
-| `origin` | `''` (empty) | Nothing yet — see [TODO-SET-DOMAIN](#todo-set-domain-placeholders) |
+| `origin` | `''` (empty) | Nothing reads it; see [Site address](#site-address) |
 | `repos` | object, see below | Downloads, changelogs, `[data-repo]` anchors |
 | `compatibility` | `'Windows 10 22H2 and Windows 11 22H2–26H2 (LTSC included; 26H2 experimental)'` | Declared only — page copy is written out in the HTML |
 | `team` | object, see below | Declared only — About page markup is static |
@@ -114,13 +114,13 @@ and `credits.html` hold the markup. Shape:
 | `contributors.<repo>.graph` | `contrib.rocks` embed URL for the contributor avatar wall |
 | `contributors.<repo>.url` | GitHub contributors graph page |
 
-## TODO-SET-DOMAIN placeholders
+## Site address
 
-The production origin is not set yet: `SITE.origin` is `''` and every absolute
-URL in the markup uses the literal string `TODO-SET-DOMAIN`. Replace all of
-them at once when the domain exists.
+The site is served by GitHub Pages at `https://synergy-tweaks.github.io/Website/`.
+These files contain that address as an absolute URL. If the site moves to a
+custom domain, replace the prefix in all of them at once.
 
-| File | Placeholders |
+| File | URLs |
 | --- | --- |
 | `index.html` | `canonical`, `og:url`, `og:image`, `twitter:image` |
 | `synergyos.html` | `canonical`, `og:url`, `og:image`, `twitter:image` |
@@ -129,21 +129,22 @@ them at once when the domain exists.
 | `about.html` | `canonical`, `og:url`, `og:image`, `twitter:image` |
 | `privacy.html` | `canonical`, `og:url`, `og:image` |
 | `credits.html` | `canonical`, `og:url`, `og:image` |
-| `robots.txt` | `Sitemap:` line (plus a TODO comment above it) |
-| `sitemap.xml` | all seven `<loc>` entries (plus a TODO comment) |
+| `robots.txt` | `Sitemap:` line |
+| `sitemap.xml` | all seven `<loc>` entries |
 
 Notes:
 
 - `canonical` and `og:url` are absolute URLs — a relative value will not work.
-- `og:image` / `twitter:image` point at `https://TODO-SET-DOMAIN/images/og.jpg`.
+- `og:image` / `twitter:image` point at
+  `https://synergy-tweaks.github.io/Website/images/og.jpg`.
   The file in the repo is `images/og.jpg`; crawlers need the absolute form.
 - `robots.txt` and `sitemap.xml` are **not** generated. They are edited by hand,
   and `tools/check.mjs` only checks that they exist, not their contents.
-- `TODO-SET-DOMAIN` is not imported from `js/config.js`; setting `SITE.origin`
-  alone changes nothing in the served HTML. <!-- VERIFY: no custom domain is currently configured for this site; production origin is unknown from the repository -->
-- Other, unrelated TODOs exist in `index.html` (`TODO: fill with my measured
-  values` for comparison metrics). `tools/check.mjs` requires that string to
-  remain, so do not remove it while swapping domain placeholders.
+- The address is not read from `js/config.js`; setting `SITE.origin` alone
+  changes nothing in the served HTML.
+- Crawlers only read `robots.txt` at the root of a host, so the copy under
+  `/Website/` is ignored until the site has its own domain. Submit the sitemap
+  in Google Search Console instead.
 
 ## `?v=` cache-busting convention
 
@@ -245,6 +246,6 @@ node tools/check.mjs
 Run from the repository root. It fails on: missing pages/assets, a Discord URL
 that differs from `SITE.discord`, version-pinned download URLs, dead local links
 and anchors, missing image `alt`/dimensions, unbalanced tags, and missing
-meta/canonical tags. It does **not** validate `TODO-SET-DOMAIN`, `?v=` values,
+meta/canonical tags. It does **not** validate the site address, `?v=` values,
 or JSON contents. CI runs the same script on every push to `main` and every pull
 request (`.github/workflows/check.yml`).

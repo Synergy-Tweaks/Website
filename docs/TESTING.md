@@ -110,8 +110,8 @@ Knowing the gaps is the point of the manual checklist below:
 
 - `?v=` cache-busting values — nothing verifies they were bumped after editing
   `styles.css` or `js/main.js`.
-- `SITE.origin` is still `''`, so the `TODO-SET-DOMAIN` placeholders in canonical
-  and Open Graph tags pass unnoticed.
+- The absolute site address in canonical, Open Graph and sitemap URLs; a wrong
+  one passes unnoticed.
 - Contents of any JSON file (only existence of `data/changelog.json` and
   `data/known-issues.json`).
 - CSS at all, and external URLs (no network requests are made).
@@ -224,10 +224,7 @@ real-world breakage. Do them on the deployed site, not `localhost`.
 
 4. **Lighthouse.** Run it against the production URL for Performance,
    Accessibility, Best Practices, and SEO, on mobile and desktop, and record the
-   numbers so regressions are visible next release. Expect SEO to be penalised
-   while `SITE.origin` is empty and canonical/OG URLs still contain the
-   `TODO-SET-DOMAIN` placeholder — read the report with that in mind instead of
-   chasing it. `check.mjs` is not a substitute for this: it cannot see rendering,
+   numbers so regressions are visible next release. `check.mjs` is not a substitute for this: it cannot see rendering,
    contrast, tap-target size, or real network waterfalls.
 
 5. **Cached-vs-fresh assets.** Hard-reload after deploy and confirm the new

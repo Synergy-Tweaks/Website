@@ -94,14 +94,13 @@ GitHub Pages (free for public repositories):
 
 1. **Settings → Pages**
 2. **Source:** Deploy from a branch → `main` → `/ (root)`
-3. Save. The site appears at `https://<org>.github.io/Website/` until a custom
-   domain is connected.
+3. Save. The site is live at <https://synergy-tweaks.github.io/Website/>.
 
-## Before a custom domain
+## Moving to a custom domain
 
-`TODO-SET-DOMAIN` placeholders sit in the HTML meta tags, `robots.txt` and
-`sitemap.xml`. Replace them with the production origin, then set absolute
-`canonical` / `og:url` / `og:image` URLs and a `Sitemap:` line.
+The HTML meta tags, `robots.txt` and `sitemap.xml` use absolute URLs under
+`https://synergy-tweaks.github.io/Website`. Replace that prefix everywhere when the
+address changes; `docs/CONFIGURATION.md` lists each file.
 
 ## Contributing
 

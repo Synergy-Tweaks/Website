@@ -94,7 +94,7 @@ The Markdown files in `docs/` are developer documentation for this repository, n
 1. `README.md` — what the site is, page list, structure, deploy notes. Start here.
 2. `docs/GETTING-STARTED.md` — this file: prerequisites, local run, checks.
 3. `docs/ARCHITECTURE.md` — how the pages, `js/config.js`, `js/main.js` and the release data fit together; the fallback chain (localStorage cache → GitHub API → `data/releases.json`); why the layout is flat.
-4. `docs/CONFIGURATION.md` — `window.SITE` reference, `SITE.repos`, the `TODO-SET-DOMAIN` placeholders, the `?v=` cache-busting convention, `GITHUB_TOKEN`, and the runtime constants in `js/main.js`.
+4. `docs/CONFIGURATION.md` — `window.SITE` reference, `SITE.repos`, the site address, the `?v=` cache-busting convention, `GITHUB_TOKEN`, and the runtime constants in `js/main.js`.
 5. `README.md` § *Deploying* — where the site goes.
 
 ## Where the deployment instructions live
@@ -102,10 +102,10 @@ The Markdown files in `docs/` are developer documentation for this repository, n
 There is no `docs/DEPLOYMENT.md`. Deployment is a file copy — upload the repository root to any static host; there is no server, database or runtime process. The instructions live in:
 
 - **`README.md` → “Deploying”** — target options (GitHub Pages, Cloudflare Pages, Namecheap, plain Apache) and the step-by-step GitHub Pages setup (Settings → Pages → Deploy from a branch → `main` → `/ (root)`).
-- **`docs/ARCHITECTURE.md` → “Deployment shape”** — what the deployable artifact is and what is still a placeholder.
-- **`docs/CONFIGURATION.md` → “TODO-SET-DOMAIN placeholders”** — the per-file list of `TODO-SET-DOMAIN` values (canonical, Open Graph, Twitter card, `robots.txt`, `sitemap.xml`) to replace before pointing a custom domain at the site.
+- **`docs/ARCHITECTURE.md` → “Deployment shape”** — what the deployable artifact is and where it is hosted.
+- **`docs/CONFIGURATION.md` → “Site address”** — the per-file list of absolute URLs (canonical, Open Graph, Twitter card, `robots.txt`, `sitemap.xml`) to replace if the site moves to a custom domain.
 
-The production host and domain are not recorded in the repository; `js/config.js` has `origin: ''` with a TODO. <!-- VERIFY: production hosting provider and canonical origin for the Synergy Tweaks site -->
+Production is GitHub Pages at <https://synergy-tweaks.github.io/Website/>, deployed from `main`.
 
 ## Common setup issues
 
@@ -127,6 +127,6 @@ python -m http.server 8000
 
 - Editing markup, styles or behaviour: read `docs/ARCHITECTURE.md` first — the header/nav/footer markup is duplicated across all seven pages, and `tools/check.mjs` is what keeps those copies honest.
 - Changing links, downloads or repo details: `docs/CONFIGURATION.md`, then run `node tools/check.mjs`.
-- Shipping: `README.md` § *Deploying*, plus the `TODO-SET-DOMAIN` list in `docs/CONFIGURATION.md`.
+- Shipping: `README.md` § *Deploying*, plus the “Site address” list in `docs/CONFIGURATION.md`.
 
 Contributions: the README asks you to run `node tools/check.mjs` before opening a pull request and not to hand-edit `data/releases.json`.
