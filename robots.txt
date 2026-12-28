@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# TODO: replace TODO-SET-DOMAIN with the production origin
-Sitemap: https://TODO-SET-DOMAIN/sitemap.xml
+Sitemap: https://synergy-tweaks.github.io/Website/sitemap.xml
