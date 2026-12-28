@@ -101,7 +101,7 @@ The Markdown files in `docs/` are developer documentation for this repository, n
 
 There is no `docs/DEPLOYMENT.md`. Deployment is a file copy — upload the repository root to any static host; there is no server, database or runtime process. The instructions live in:
 
-- **`README.md` → “Deploying”** — target options (GitHub Pages, Cloudflare Pages, Namecheap, plain Apache) and the step-by-step GitHub Pages setup (Settings → Pages → Deploy from a branch → `main` → `/ (root)`).
+- **`README.md` → “Deploying”** — where the site is live, and the GitHub Pages setup (Settings → Pages → Deploy from a branch → `main` → `/ (root)`).
 - **`docs/ARCHITECTURE.md` → “Deployment shape”** — what the deployable artifact is and where it is hosted.
 - **`docs/CONFIGURATION.md` → “Site address”** — the per-file list of absolute URLs (canonical, Open Graph, Twitter card, `robots.txt`, `sitemap.xml`) to replace if the site moves to a custom domain.
 
