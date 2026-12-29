@@ -2,7 +2,7 @@
 
 # Development
 
-The Synergy Tweaks site is hand-written HTML, one stylesheet and two browser
+The Synergy Tweaks site is hand-written HTML, one stylesheet and three browser
 scripts. There is no framework, no package manager, no bundler and no build step:
 the repository root is the deployable artifact, and `node tools/check.mjs` is the
 only thing standing between an edit and production. This document covers the

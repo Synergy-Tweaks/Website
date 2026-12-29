@@ -74,6 +74,7 @@ It catches dead links, missing images, broken tags and version-pinned download U
 *.html                    the seven pages
 styles.css                design tokens and components
 js/config.js              links, socials, download fallbacks
+js/loader.js              logo loading overlay
 js/main.js                release data, downloads, slider, wallpaper picker
 data/releases.json        generated release snapshot, do not edit
 data/known-issues.json    known issues on the SynergyOS page

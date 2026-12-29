@@ -16,6 +16,7 @@ must(pages.includes("credits.html"), "credits.html missing");
 must(existsSync("styles.css"), "styles.css missing");
 must(existsSync("js/config.js"), "js/config.js missing");
 must(existsSync("js/main.js"), "js/main.js missing");
+must(existsSync("js/loader.js"), "js/loader.js missing");
 must(existsSync("data/changelog.json"), "data/changelog.json missing");
 must(existsSync("data/known-issues.json"), "data/known-issues.json missing");
 must(existsSync("robots.txt"), "robots.txt missing");
@@ -47,6 +48,8 @@ for (const page of pages) {
   must(/styles\.css(\?[^"]*)?/.test(html), `${page}: styles.css missing`);
   must(/js\/main\.js(\?[^"]*)?/.test(html), `${page}: js/main.js missing`);
   must(html.includes("js/config.js"), `${page}: js/config.js missing`);
+  must(html.includes("js/loader.js"), `${page}: js/loader.js missing`);
+  must(html.includes("site-loader"), `${page}: missing site loader`);
   must(html.includes("skip-link"), `${page}: missing skip link`);
 
   // Discord must only be the config value

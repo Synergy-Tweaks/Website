@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="is-loading">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,10 +16,19 @@
 <meta name="twitter:title" content="Credits">
 <meta name="twitter:description" content="People and third-party tools we rely on.">
 <link rel="icon" href="images/logo-sm.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=24">
+<link rel="stylesheet" href="styles.css?v=26">
+<link rel="preload" href="images/logo.webp" as="image" type="image/webp">
+<script src="js/loader.js"></script>
 <script src="js/config.js"></script>
 </head>
-<body>
+<body aria-busy="true">
+<div class="site-loader" role="status" aria-live="polite" aria-label="Loading Synergy Tweaks">
+  <div class="site-loader-mark">
+    <span class="site-loader-ring" aria-hidden="true"></span>
+    <img src="images/logo.webp" alt="" width="256" height="256">
+  </div>
+</div>
+<noscript><style>html.is-loading,html.is-loading body{overflow:auto}.site-loader{display:none}</style></noscript>
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="nav" aria-label="Primary">
