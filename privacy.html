@@ -16,7 +16,7 @@
 <meta name="twitter:title" content="Privacy policy">
 <meta name="twitter:description" content="How this website handles data.">
 <link rel="icon" href="images/logo-sm.webp" type="image/webp">
-<link rel="stylesheet" href="styles.css?v=29">
+<link rel="stylesheet" href="styles.css?v=30">
 <link rel="preload" href="images/logo.webp" as="image" type="image/webp">
 <script src="js/loader.js"></script>
 <script src="js/config.js"></script>
@@ -45,6 +45,10 @@
       <a href="index.html#community">Community</a>
     </div>
     <div class="nav-ext">
+      <button type="button" class="motion-toggle" aria-pressed="true">
+        <span class="motion-toggle-word">Animations</span>
+        <span class="motion-toggle-ui" aria-hidden="true"><span></span></span>
+      </button>
       <a class="btn btn-primary" href="synergyos.html#download">Download</a>
     </div>
     <details class="nav-menu">
@@ -64,13 +68,13 @@
 <main id="main">
   <header class="page-hero wrap">
     <h1>Privacy policy</h1>
-    <p>Last updated: 2026-11-01. This page covers the website only, not Discord, YouTube, or GitHub.</p>
+    <p>Last updated: 2026-12-28. This page covers the website only, not Discord, YouTube, or GitHub.</p>
   </header>
   <section class="section wrap prose">
     <h2>What this site collects</h2>
     <p>This static site does not use analytics scripts, advertising trackers, or account logins. We do not set analytics cookies from these pages.</p>
     <h2>Local storage</h2>
-    <p>If JavaScript is enabled, the site may store a short-lived cache of GitHub release metadata in your browser’s <code>localStorage</code> so download version and size fields update without hitting the GitHub API on every visit. You can clear it with your browser’s site data controls.</p>
+    <p>If JavaScript is enabled, the site may store a short-lived cache of GitHub release metadata in your browser’s <code>localStorage</code> so download version and size fields update without hitting the GitHub API on every visit. The Animations switch also saves whether motion is on or off under the <code>synergy-motion</code> key. You can clear both with your browser’s site data controls.</p>
     <h2>Third parties</h2>
     <p>Links go to GitHub, Discord, YouTube, Microsoft, and Ameliorated. Their privacy policies apply when you leave this site. Optional fetch calls to <code>api.github.com</code> load public repository and release data.</p>
     <h2>Downloads</h2>
@@ -88,6 +92,6 @@
     </div>
   </div>
 </footer>
-<script src="js/main.js?v=19" defer></script>
+<script src="js/main.js?v=21" defer></script>
 </body>
 </html>

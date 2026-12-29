@@ -1,5 +1,48 @@
 (function () {
   const SITE = window.SITE || {};
+  const frozenSvgs = new Map();
+
+  function motionReduced() {
+    return document.documentElement.classList.contains('reduce-motion');
+  }
+
+  function freezeSvgMarkup(svg) {
+    if (svg.includes('data-motion-freeze')) return svg;
+    if (svg.includes('</style>')) {
+      return svg.replace('</style>', '*{animation:none!important;transition:none!important}</style><!--data-motion-freeze-->');
+    }
+    return svg.replace('</svg>', '<style>*{animation:none!important;transition:none!important}</style><!--data-motion-freeze--></svg>');
+  }
+
+  async function syncFeatureMotion() {
+    if (motionReduced()) {
+      const images = document.querySelectorAll('img[src*="images/features/"]');
+      await Promise.all(Array.from(images).map(async (img) => {
+        if (frozenSvgs.has(img)) return;
+        const original = img.getAttribute('src');
+        try {
+          const response = await fetch(original);
+          if (!response.ok) return;
+          const frozen = freezeSvgMarkup(await response.text());
+          if (!motionReduced()) return;
+          const url = URL.createObjectURL(new Blob([frozen], { type: 'image/svg+xml' }));
+          frozenSvgs.set(img, { original, url });
+          img.src = url;
+        } catch {
+          /* Keep the original SVG if it cannot be rewritten. */
+        }
+      }));
+      return;
+    }
+    frozenSvgs.forEach((entry, img) => {
+      img.src = entry.original;
+      URL.revokeObjectURL(entry.url);
+    });
+    frozenSvgs.clear();
+  }
+
+  document.addEventListener('synergy:motion', syncFeatureMotion);
+  syncFeatureMotion();
 
   /* Apply config hrefs where marked */
   document.querySelectorAll('[data-link]').forEach((el) => {
@@ -555,7 +598,6 @@
     const meters = document.querySelector('.meters');
     if (!meters) return;
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const items = Array.from(meters.querySelectorAll('.meter'));
 
     function fillFinal(meter) {
@@ -570,6 +612,10 @@
       return new Promise((resolve) => {
         let i = 0;
         const tick = () => {
+          if (motionReduced()) {
+            resolve();
+            return;
+          }
           if (i < text.length) {
             el.textContent = text.slice(0, i + 1);
             const caret = document.createElement('span');
@@ -589,6 +635,10 @@
 
     async function playMeter(meter, delay) {
       if (delay) await new Promise((r) => window.setTimeout(r, delay));
+      if (motionReduced()) {
+        fillFinal(meter);
+        return;
+      }
       const slots = Array.from(meter.querySelectorAll('.meter-slot'));
       for (const slot of slots) {
         const text = slot.querySelector('.meter-final').textContent;
@@ -601,7 +651,7 @@
     }
 
     function start() {
-      if (reduce) {
+      if (motionReduced()) {
         items.forEach(fillFinal);
         return;
       }
@@ -609,6 +659,10 @@
         playMeter(meter, i * 120);
       });
     }
+
+    document.addEventListener('synergy:motion', () => {
+      if (motionReduced()) items.forEach(fillFinal);
+    });
 
     function whenReady(fn) {
       if (document.documentElement.classList.contains('is-ready')) {

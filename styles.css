@@ -240,6 +240,49 @@ html.is-ready .site-loader {
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--text); }
 .nav-ext { display: inline-flex; align-items: center; gap: 8px; }
 .nav-ext .btn { min-height: 38px; padding: 0 15px; font-size: 14px; }
+html:not(.js) .motion-toggle { display: none; }
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 10px 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  color: var(--text-dim);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.motion-toggle:hover { color: var(--text); }
+.motion-toggle-ui {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  flex: none;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--bg-soft);
+}
+.motion-toggle-ui span {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+html:not(.reduce-motion) .motion-toggle { color: var(--text); }
+html:not(.reduce-motion) .motion-toggle-ui {
+  border-color: var(--accent);
+  background: rgba(85, 168, 255, 0.22);
+}
+html:not(.reduce-motion) .motion-toggle-ui span {
+  transform: translateX(14px);
+  background: var(--accent);
+}
 
 .nav-menu { display: none; position: relative; }
 .nav-menu summary {
@@ -971,10 +1014,20 @@ body.lightbox-open { overflow: hidden; }
 
 
 /* ---------- Responsive ---------- */
-@media (max-width: 960px) {
-  .about-logo { display: none; }
+@media (max-width: 1100px) {
   .nav-links { display: none; }
   .nav-menu { display: block; }
+  .motion-toggle-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (max-width: 960px) {
+  .about-logo { display: none; }
   .meters { grid-template-columns: 1fr 1fr; }
   .show, .showcase.halves .show { grid-column: span 3; }
   .show-wide { grid-column: span 6; }
@@ -989,6 +1042,12 @@ body.lightbox-open { overflow: hidden; }
   :root { --gutter: 18px; }
   .nav { gap: 8px; }
   .nav-ext .btn-ghost { display: none; }
+  .motion-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 10px;
+    justify-content: center;
+  }
   .hero::before { height: 820px; background: url('images/hero-sm.webp') 46% 0 / auto 100% no-repeat; }
   .hero-actions .btn, .cta-actions .btn { width: 100%; }
   /* Zoom the crop to the Task Manager window so its numbers stay readable */
@@ -1021,4 +1080,9 @@ body.lightbox-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+html.reduce-motion { scroll-behavior: auto; }
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
 }

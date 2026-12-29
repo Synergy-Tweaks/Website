@@ -51,6 +51,7 @@ for (const page of pages) {
   must(html.includes("js/loader.js"), `${page}: js/loader.js missing`);
   must(html.includes("site-loader"), `${page}: missing site loader`);
   must(html.includes("skip-link"), `${page}: missing skip link`);
+  must(html.includes("motion-toggle"), `${page}: missing animations toggle`);
 
   // Discord must only be the config value
   for (const m of html.matchAll(/https:\/\/(?:discord\.gg|dsc\.gg)\/[A-Za-z0-9-]+/g)) {
