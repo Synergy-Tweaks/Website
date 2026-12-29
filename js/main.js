@@ -549,4 +549,91 @@
       else if (e.key === 'ArrowRight') openAt(index + 1);
     });
   })();
+
+  /* Readout meters: type labels/numbers, then grow the bars */
+  (function () {
+    const meters = document.querySelector('.meters');
+    if (!meters) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const items = Array.from(meters.querySelectorAll('.meter'));
+
+    function fillFinal(meter) {
+      meter.querySelectorAll('.meter-slot').forEach((slot) => {
+        const finalText = slot.querySelector('.meter-final').textContent;
+        slot.querySelector('.meter-typed').textContent = finalText;
+      });
+      meter.classList.add('is-live');
+    }
+
+    function typeText(el, text, speed) {
+      return new Promise((resolve) => {
+        let i = 0;
+        const tick = () => {
+          if (i < text.length) {
+            el.textContent = text.slice(0, i + 1);
+            const caret = document.createElement('span');
+            caret.className = 'meter-caret';
+            caret.textContent = '~';
+            el.appendChild(caret);
+            i += 1;
+            window.setTimeout(tick, speed);
+          } else {
+            el.textContent = text;
+            resolve();
+          }
+        };
+        tick();
+      });
+    }
+
+    async function playMeter(meter, delay) {
+      if (delay) await new Promise((r) => window.setTimeout(r, delay));
+      const slots = Array.from(meter.querySelectorAll('.meter-slot'));
+      for (const slot of slots) {
+        const text = slot.querySelector('.meter-final').textContent;
+        const typed = slot.querySelector('.meter-typed');
+        const speed = slot.closest('.meter-now') ? 42 : 28;
+        await typeText(typed, text, speed);
+        if (slot.closest('.meter-now')) meter.classList.add('is-live');
+      }
+      meter.classList.add('is-live');
+    }
+
+    function start() {
+      if (reduce) {
+        items.forEach(fillFinal);
+        return;
+      }
+      items.forEach((meter, i) => {
+        playMeter(meter, i * 120);
+      });
+    }
+
+    function whenReady(fn) {
+      if (document.documentElement.classList.contains('is-ready')) {
+        fn();
+        return;
+      }
+      const obs = new MutationObserver(() => {
+        if (!document.documentElement.classList.contains('is-ready')) return;
+        obs.disconnect();
+        fn();
+      });
+      obs.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    whenReady(() => {
+      if (!('IntersectionObserver' in window)) {
+        start();
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        io.disconnect();
+        start();
+      }, { threshold: 0.35 });
+      io.observe(meters);
+    });
+  })();
 })();

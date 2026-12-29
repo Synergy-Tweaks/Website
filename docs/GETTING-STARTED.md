@@ -2,7 +2,7 @@
 
 # Getting started
 
-This repository is the static website for Synergy Tweaks — seven hand-written HTML pages, one stylesheet, and two browser scripts. There is no framework, no `package.json`, no dependency install and no build step. "Getting started" means serving the folder over HTTP and opening a page.
+This repository is the static website for The Synergy Project — seven hand-written HTML pages, one stylesheet, and two browser scripts. There is no framework, no `package.json`, no dependency install and no build step. "Getting started" means serving the folder over HTTP and opening a page.
 
 ## Prerequisites
 

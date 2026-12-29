@@ -1,5 +1,6 @@
 (function () {
   var root = document.documentElement;
+  root.classList.add('js');
   var started = Date.now();
   var hidden = false;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,4 +1,4 @@
-/* Synergy Tweaks: tokens + components.
+/* The Synergy Project: tokens + components.
    The palette comes from the default SynergyOS wallpaper: black, steel, white light.
    Blue is reserved for data, focus and links. */
 
@@ -451,10 +451,32 @@ html.is-ready .site-loader {
   letter-spacing: -0.05em;
   line-height: 1.15;
 }
+.meter-slot { display: grid; }
+.meter-slot .meter-final,
+.meter-slot .meter-typed { grid-area: 1 / 1; }
+.meter-typed { visibility: hidden; }
+html.js .meter-final { visibility: hidden; }
+html.js .meter-typed { visibility: visible; }
+.meter-caret {
+  color: var(--accent);
+  animation: meter-caret 0.7s steps(1) infinite;
+}
 .meter-bars { display: grid; gap: 5px; margin: 12px 0 10px; }
-.meter-bars i { display: block; width: var(--v); height: 6px; border-radius: 3px; background: #4a5363; }
+.meter-bars i {
+  display: block;
+  width: var(--v);
+  height: 6px;
+  border-radius: 3px;
+  background: #4a5363;
+}
 .meter-bars i + i { background: var(--accent); }
+html.js .meter-bars i { width: 0; transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+html.js .meter.is-live .meter-bars i { width: var(--v); }
+html.js .meter:nth-child(2).is-live .meter-bars i { transition-delay: 0.08s; }
+html.js .meter:nth-child(3).is-live .meter-bars i { transition-delay: 0.16s; }
+html.js .meter:nth-child(4).is-live .meter-bars i { transition-delay: 0.24s; }
 .meter-was { color: var(--text-dim); font-size: 14px; font-variant-numeric: tabular-nums; }
+@keyframes meter-caret { 50% { opacity: 0; } }
 .compare-footnote { margin-top: 36px; max-width: 82ch; color: var(--text-faint); font-size: 14px; }
 .text-btn { margin-right: 14px; color: var(--text-dim); font-size: 14px; }
 

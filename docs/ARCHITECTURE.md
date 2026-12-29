@@ -4,7 +4,7 @@
 
 ## System overview
 
-The Synergy Tweaks website is a static, server-rendered-by-nobody site: hand-written HTML pages, one stylesheet, and two plain browser scripts. There is no framework, no bundler, and no build step — the repository root *is* the deployable artifact, and any static file server can host it.
+The Synergy Project website is a static, server-rendered-by-nobody site: hand-written HTML pages, one stylesheet, and two plain browser scripts. There is no framework, no bundler, and no build step — the repository root *is* the deployable artifact, and any static file server can host it.
 
 The site's only dynamic behaviour is client-side hydration against the public GitHub REST API. `js/main.js` fetches the latest releases for `SynergyOS` and `SynToolkit`, then fills in version, filename, size, SHA-256 digest, download count, download links, and release notes into elements already present in the HTML. Everything a crawler or a no-JavaScript visitor sees comes from the static HTML; JavaScript only replaces placeholder text (`—`, `Loading from GitHub…`) and rewrites download `href`s.
 

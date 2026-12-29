@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://synergy-tweaks.github.io/Website/"><img src="docs/readme/banner.webp" width="100%" alt="Synergy Tweaks"></a>
+<a href="https://synergy-tweaks.github.io/Website/"><img src="docs/readme/banner.webp" width="100%" alt="The Synergy Project"></a>
 
 **The website for SynergyOS and SynToolkit.**<br>
 Plain HTML, CSS and a little JavaScript. No framework, no build step, nothing to install.
@@ -123,7 +123,7 @@ Found something wrong, or have an idea? Open an [issue](https://github.com/Syner
 
 The wallpapers and feature animations come from [SynergyOS](https://github.com/Synergy-Tweaks/SynergyOS) and [SynToolkit](https://github.com/Synergy-Tweaks/SynToolkit), and the font is [Manrope](https://fonts.google.com/specimen/Manrope). The [credits page](https://synergy-tweaks.github.io/Website/credits.html) lists everything else.
 
-Website code © Synergy Tweaks. SynergyOS and SynToolkit keep their own licenses. Not affiliated with Microsoft.
+Website code © The Synergy Project. SynergyOS and SynToolkit keep their own licenses. Not affiliated with Microsoft.
 
 ## Contact
 
